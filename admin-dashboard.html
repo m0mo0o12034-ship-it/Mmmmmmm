@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن - كلية علوم الرياضة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.png" alt="Logo" style="width: 60px; height: 60px; border-radius: 50%;">
+                <h3>لوحة تحكم الأدمن</h3>
+                <p>abu_alsaman@asiauniv.edu.eg</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="loadAdminContent('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </div>
+                
+                <!-- إدارة الملفات -->
+                <div class="menu-item" onclick="toggleSubmenu('filesSubmenu')">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>إدارة الملفات</span>
+                    <i class="fas fa-chevron-left" style="margin-right: auto;"></i>
+                </div>
+                <div class="submenu" id="filesSubmenu">
+                    <div class="submenu-item" onclick="loadAdminContent('addFile')">إضافة ملف PDF</div>
+                    <div class="submenu-item" onclick="loadAdminContent('manageFiles')">إدارة ملفات PDF</div>
+                </div>
+                
+                <!-- إدارة الفيديوهات -->
+                <div class="menu-item" onclick="toggleSubmenu('videosSubmenu')">
+                    <i class="fas fa-video"></i>
+                    <span>إدارة الفيديوهات</span>
+                    <i class="fas fa-chevron-left" style="margin-right: auto;"></i>
+                </div>
+                <div class="submenu" id="videosSubmenu">
+                    <div class="submenu-item" onclick="loadAdminContent('addVideo')">إضافة فيديو</div>
+                    <div class="submenu-item" onclick="loadAdminContent('manageVideos')">إدارة الفيديوهات</div>
+                </div>
+                
+                <!-- الامتحانات -->
+                <div class="menu-item" onclick="loadAdminContent('exam')">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>إدارة الامتحانات</span>
+                </div>
+                
+                <!-- إدارة الطلاب -->
+                <div class="menu-item" onclick="loadAdminContent('students')">
+                    <i class="fas fa-users"></i>
+                    <span>إدارة الطلاب</span>
+                </div>
+                
+                <!-- إضافة أقسام -->
+                <div class="menu-item" onclick="loadAdminContent('sections')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>إضافة أقسام</span>
+                </div>
+            </div>
+            
+            <div style="position: absolute; bottom: 20px; width: 100%;">
+                <div class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="user-info">
+                    <div class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <span>abu_alsaman@asiauniv.edu.eg</span>
+                </div>
+            </div>
+            
+            <div id="adminContentArea">
+                <h2>مرحباً بك في لوحة تحكم الأدمن</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-title">إحصائيات سريعة</div>
+                        <p>عدد الطلاب المسجلين: <span id="studentsCount">0</span></p>
+                        <p>عدد الملفات: <span id="filesCount">0</span></p>
+                        <p>عدد الفيديوهات: <span id="videosCount">0</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>جميع الحقوق محفوظة © 2026 #ابوالسمان</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

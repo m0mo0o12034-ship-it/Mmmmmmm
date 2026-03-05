@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - كلية علوم الرياضة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="assets/logo.png" alt="University Logo" style="width: 80px; height: 80px; border-radius: 50%;">
+                <h2>جامعة أسيوط</h2>
+                <h3>كلية علوم الرياضة</h3>
+                <p>تسجيل الدخول إلى النظام</p>
+            </div>
+            
+            <!-- Tabs -->
+            <div style="display: flex; margin-bottom: 20px; border-bottom: 2px solid #eee;">
+                <button onclick="showLogin()" id="loginTab" style="flex: 1; padding: 10px; background: none; border: none; border-bottom: 3px solid var(--primary-color); font-weight: bold; cursor: pointer;">تسجيل الدخول</button>
+                <button onclick="showRegister()" id="registerTab" style="flex: 1; padding: 10px; background: none; border: none; cursor: pointer;">تسجيل جديد</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل الدخول</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" onsubmit="register(event)" style="display: none;">
+                <div class="form-group">
+                    <label>الاسم رباعي</label>
+                    <input type="text" class="form-control" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 0.9rem; color: #666;">للدخول كأدمن: admin@asiauniv.edu.eg</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginTab').style.borderBottom = '3px solid var(--primary-color)';
+            document.getElementById('registerTab').style.borderBottom = 'none';
+        }
+        
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('registerTab').style.borderBottom = '3px solid var(--primary-color)';
+            document.getElementById('loginTab').style.borderBottom = 'none';
+        }
+    </script>
+</body>
+</html>

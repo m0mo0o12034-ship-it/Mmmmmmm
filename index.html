@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية علوم الرياضة - جامعة أسيوط</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .cta-buttons {
+            margin-top: 40px;
+        }
+        
+        .cta-buttons .btn {
+            margin: 0 10px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+        
+        body.dark-mode .feature-card {
+            background: #16213e;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1>كلية علوم الرياضة</h1>
+        <h2>جامعة أسيوط</h2>
+        <p>نظام إدارة المحتوى التعليمي</p>
+        
+        <div class="cta-buttons">
+            <a href="login.html" class="btn btn-primary">تسجيل الدخول</a>
+            <a href="login.html#register" class="btn" style="background: white; color: var(--primary-color);">تسجيل جديد</a>
+        </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="features">
+        <div class="feature-card">
+            <i class="fas fa-file-pdf"></i>
+            <h3>الملفات الدراسية</h3>
+            <p>جميع المذكرات والملفات PDF مرتبة حسب الفرق الدراسية</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-video"></i>
+            <h3>الفيديوهات التعليمية</h3>
+            <p>فيديوهات شرح متنوعة من اليوتيوب وجوجل درايف</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-pencil-alt"></i>
+            <h3>الامتحانات الإلكترونية</h3>
+            <p>نماذج اختبارات مباشرة عبر Google Forms</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-moon"></i>
+            <h3>الوضع الليلي</h3>
+            <p>تجربة مريحة للعين مع دعم Dark Mode</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer" style="margin-top: 50px;">
+        <p>جميع الحقوق محفوظة © 2026 #ابوالسمان</p>
+    </div>
+    
+    <script>
+        // تفعيل Dark Mode
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+</body>
+</html>

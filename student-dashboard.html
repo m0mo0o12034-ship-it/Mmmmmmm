@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطالب - كلية علوم الرياضة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.png" alt="Logo" style="width: 60px; height: 60px; border-radius: 50%;">
+                <h3>كلية علوم الرياضة</h3>
+                <p id="studentNameDisplay">مرحباً بك</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="loadContent('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </div>
+                
+                <!-- ملفات PDF -->
+                <div class="menu-item" onclick="toggleSubmenu('pdfSubmenu')">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>ملفات PDF</span>
+                    <i class="fas fa-chevron-left" style="margin-right: auto;"></i>
+                </div>
+                <div class="submenu" id="pdfSubmenu">
+                    <div class="submenu-item" onclick="loadFiles('pdf', 'الفرقة الأولى')">الفرقة الأولى</div>
+                    <div class="submenu-item" onclick="loadFiles('pdf', 'الفرقة الثانية')">الفرقة الثانية</div>
+                    <div class="submenu-item" onclick="loadFiles('pdf', 'الفرقة الثالثة')">الفرقة الثالثة</div>
+                    <div class="submenu-item" onclick="loadFiles('pdf', 'الفرقة الرابعة')">الفرقة الرابعة</div>
+                </div>
+                
+                <!-- الفيديوهات -->
+                <div class="menu-item" onclick="toggleSubmenu('videoSubmenu')">
+                    <i class="fas fa-video"></i>
+                    <span>الفيديوهات</span>
+                    <i class="fas fa-chevron-left" style="margin-right: auto;"></i>
+                </div>
+                <div class="submenu" id="videoSubmenu">
+                    <div class="submenu-item" onclick="loadVideos('uploaded')">مرفوعة من الأدمن</div>
+                    <div class="submenu-item" onclick="loadVideos('youtube')">يوتيوب</div>
+                    <div class="submenu-item" onclick="loadVideos('drive')">جوجل درايف</div>
+                </div>
+                
+                <!-- الامتحانات -->
+                <div class="menu-item" onclick="loadExam()">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>الامتحانات</span>
+                </div>
+                
+                <!-- التواصل -->
+                <div class="menu-item" onclick="loadContent('contact')">
+                    <i class="fas fa-envelope"></i>
+                    <span>التواصل</span>
+                </div>
+            </div>
+            
+            <div style="position: absolute; bottom: 20px; width: 100%;">
+                <div class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="user-info">
+                    <div class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <span id="userEmail"></span>
+                </div>
+            </div>
+            
+            <div id="contentArea">
+                <h2>مرحباً بك في لوحة تحكم الطالب</h2>
+                <p>اختر أحد الأقسام من القائمة الجانبية</p>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>جميع الحقوق محفوظة © 2026 #ابوالسمان</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
